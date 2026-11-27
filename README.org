@@ -1,20 +1,22 @@
-# OwKenKen
-> excuse the casing, I dislike it too, it's just what KenKen does.
+* OwKenKen
+#+BEGIN_QUOTE
+excuse the casing, I dislike it too, it's just what KenKen does.
 
-## Optimization Ideas
+Although I definitely could have (and it would have made life far easier), I chose not to use AI to translate the code into Odin. I enjoy the process.
+#+END_QUOTE
+
+** Optimization Ideas
 
 - Memoization
-  - According to (Michael Heyeck)[http://www.mlsite.net/neknek/], there is something to be memoized; although I can not figure out exactly what it is.
-- Bitvecs
-  - The domain could be a bitmap
-- Parallelism
-  - Multithreading is immediately applicable via recursion.
+  - According to [[Michael Heyeck][http://www.mlsite.net/neknek/]], there is something to be memoized; although I can not figure out exactly what it is.
+- Bitvecs: The domain could be a bitmap
+- Parallelism: Multithreading is immediately applicable via recursion.
 - Naïvete
   - Build upon the domain of the earlier move, if a move did not work for the parent move, then it won't work for the child.
   - Instead of recalculating the entire domain at each move, you can invalidate rows or columns.
   - Use MRV with LCV for the value
 
-# Notes
+* Notes
 
 - There are orders of magnitude more moves tried on a grid than there are possible moves in the search space, which means:
   1. there are moves that are being tried more than once;
@@ -32,6 +34,3 @@
   - The correctness of the exclusive algorithm can be proven by checking if the problem is:
     1. Still solvable
     2. If not solvable then the difference in the domain must not exclude any valid states.
-- Use `rstest` to simplify the tests
-- Use `criterion` to create benchmarks
-- Look into the speed of indexing the grid using `[(usize, usize)]` and `[usize] -> slice -> [usize]`.
