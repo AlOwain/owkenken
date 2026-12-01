@@ -15,6 +15,15 @@ Although I definitely could have (and it would have made life far easier), I cho
   - Build upon the domain of the earlier move, if a move did not work for the parent move, then it won't work for the child.
   - Instead of recalculating the entire domain at each move, you can invalidate rows or columns.
   - Use MRV with LCV for the value
+- See: https://cyrusjavan.com/posts/solving-with-uniqueness/
+
+** Parser
+
+The parser can only parse grids of up to 52x52 (alphabet limitation; arbitrary)
+
+The parser ignores all whitespace (spaces '␠', newlines '␊', pipe character '|', or tab '␉')
+
+In specifiying the cage operators, you may omit the cage character and it will use the ordering ('A'..'Z' then 'a'..'z'), or mix between them, with the ordering continuing from the previous character.
 
 * Notes
 
@@ -34,3 +43,10 @@ Although I definitely could have (and it would have made life far easier), I cho
   - The correctness of the exclusive algorithm can be proven by checking if the problem is:
     1. Still solvable
     2. If not solvable then the difference in the domain must not exclude any valid states.
+
+* KenKen Rules
+
+Different implementations may have different rules but I adhere to standard KenKen rules, some that I found worth mentioning:
+- Cage targets are positive integers
+- Subtraction cages use the absolute difference
+- Subtraction cages must differ
